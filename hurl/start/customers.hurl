@@ -29,7 +29,18 @@ GET http://localhost:8080/v1/customers/filterList
 [QueryStringParams]
 names: Edson
 names: Rodrigues
-
 HTTP 200
 [Asserts]
 body == "[\"Edson\",\"Rodrigues\"]"
+
+# v1/customers/{name} should be 200 and contain "Luiz"
+GET http://localhost:8080/v1/customers/Luiz
+HTTP 200
+[Asserts]
+body == "Luiz"
+
+# v1/customers/{name} should be 200 and contain ""
+GET http://localhost:8080/v1/customers/nonexistent
+HTTP 200
+[Asserts]
+body == ""
