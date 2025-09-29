@@ -1,15 +1,16 @@
 package com.edson.domain;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
 import java.util.List;
 
+@Getter
+@AllArgsConstructor
 public class Anime {
     private Long id;
     private String name;
 
-    public Anime(final Long id, final String name) {
-        this.id = id;
-        this.name = name;
-    }
 
     public static List<Anime> getAnimes() {
         Anime anime01 = new Anime(1L, "Anime 01");
@@ -19,22 +20,5 @@ public class Anime {
 
         return List.of(anime01, anime02, anime03, anime04);
     }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
     
 }
